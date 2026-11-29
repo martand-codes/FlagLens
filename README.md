@@ -12,6 +12,8 @@
 [![Tests](https://img.shields.io/badge/Tests-10%2F10_Passing-10B981?style=for-the-badge)](#verification--tests)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
 
+🎬 **Demo Video (2:44):** https://youtu.be/mu6BkpVsbrI
+
 <p align="center">
   <a href="#the-problem">The Problem</a> •
   <a href="#walkthrough">Story Walkthrough</a> •
