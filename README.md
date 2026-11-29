@@ -222,6 +222,21 @@ npm test
 
 ---
 
+<a id="how-we-used-flagsmith"></a>
+## How We Used Open-Source Flagsmith
+
+Flagsmith is the core source of truth behind every feature in **FlagLens**:
+
+1. **Self-Hosted Docker Stack (`docker-compose.yml`):** Runs Flagsmith (`v2.295`) + PostgreSQL locally on port `8000` (`flaglens up` bootstraps and checks `/health` automatically).
+2. **Flagsmith Management REST API (`/api/v1/...`):** `@flaglens/core` authenticates via your Personal API Token (`Authorization: Token <key>`) to:
+   * Auto-discover Organisations, Projects, and Environment SDK Keys (`/api/v1/organisations/`, `/api/v1/projects/`, `/api/v1/environments/?project=<id>`).
+   * Compare & manage feature states across `Development` and `Production` (`/api/v1/projects/<id>/features/`, `PATCH /api/v1/environments/<key>/featurestates/<id>/`).
+   * Create missing flags directly from VS Code (`POST /api/v1/projects/<id>/features/`).
+3. **Official Flagsmith Node.js SDK (`flagsmith-nodejs`):** Powers the **Acme Cloud** showcase (`examples/demo-app/server.mjs`) evaluating String, JSON, Feature Gate, and Kill-Switch flags in real time.
+4. **Edge Cache Proxy & Webhooks:** Caches `/api/v1/flags/` & `/api/v1/identities/` responses by `X-Environment-Key` with `STALE-FALLBACK` resilience and instant webhook invalidation (`POST /_flaglens/webhook`).
+
+---
+
 <a id="scorecard"></a>
 ## 7. Track 03 Scorecard Alignment
 
