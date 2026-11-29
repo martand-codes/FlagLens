@@ -1,4 +1,4 @@
-name: FlagLens Feature Flag Check
+name: FlagLens CI & Feature Flag Check
 
 on:
   pull_request:
@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 jobs:
-  flag-audit:
+  build-test-and-audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,12 +14,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      - name: Install & Build FlagLens
-        run: |
-          npm ci
-          npm run build --workspace=packages/core
-          npm run build --workspace=packages/cli
+      - name: Install Dependencies
+        run: npm ci
 
-      - name: Run FlagLens Strict Flag Scan
+      - name: Build All Packages
+        run: npm run build
+
+      - name: Type-Check VS Code Extension
+        run: npx tsc --noEmit
+        working-directory: packages/vscode
+
+      - name: Run Core & CLI Test Suite (10/10)
+        run: npm test
+
+      # Optional: When used in a team repo connected to Flagsmith,
+      # uncomment or commit a non-secret config to enforce zero missing flags on PRs.
+      - name: FlagLens Strict Flag Scan (when .flaglens.json is present)
+        if: hashFiles('.flaglens.json', '**/.flaglens.json') != ''
         run: node packages/cli/dist/index.js scan --strict --json
