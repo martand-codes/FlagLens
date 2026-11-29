@@ -1,0 +1,15 @@
+# All-in-one demo stack: Self-hosted Flagsmith + FlagLens Edge Proxy (8085) + Demo App (4000)
+# Usage: docker compose -p flagsmith -f docker-compose.yml -f compose.demo.yaml up -d
+services:
+  flaglens-proxy:
+    image: node:22-alpine
+    container_name: flaglens-edge-proxy
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: node packages/cli/dist/index.js proxy -p 8085 --target http://flagsmith:8000
+    ports:
+      - "8085:8085"
+    depends_on:
+      - flagsmith
+    restart: unless-stopped

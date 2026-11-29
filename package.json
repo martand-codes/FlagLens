@@ -1,0 +1,18 @@
+{
+  "name": "flaglens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FlagLens — CLI, Terminal Control Plane, and VS Code Extension for self-hosted Flagsmith",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=packages/core && npm run build --workspace=packages/cli && npm run build --workspace=packages/vscode",
+    "test": "npm test --workspace=packages/core && npm test --workspace=packages/cli"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

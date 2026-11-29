@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out/
+*.vsix
+.flaglens.json
+.flaglens/
+.env
+.DS_Store

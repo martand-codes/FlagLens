@@ -1,0 +1,129 @@
+{
+  "name": "flaglens-vscode",
+  "displayName": "FlagLens — Flagsmith Inline & Control Plane",
+  "description": "Live inline Flagsmith flag values, missing-flag Quick Fix creation, and Dev/Prod toggle sidebar for self-hosted Flagsmith.",
+  "version": "0.1.0",
+  "publisher": "flaglens",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "flaglens",
+          "title": "FlagLens (Flagsmith)",
+          "icon": "$(rocket)"
+        }
+      ]
+    },
+    "views": {
+      "flaglens": [
+        {
+          "id": "flaglens.flagsView",
+          "name": "Feature Flags"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "flaglens.refresh",
+        "title": "FlagLens: Refresh Flags",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "flaglens.toggleFlag",
+        "title": "FlagLens: Toggle Flag",
+        "icon": "$(debug-start)"
+      },
+      {
+        "command": "flaglens.createFlag",
+        "title": "FlagLens: Create Flag in Flagsmith"
+      },
+      {
+        "command": "flaglens.cleanFlag",
+        "title": "FlagLens: Clean Up Flag in File (AST)"
+      },
+      {
+        "command": "flaglens.editValue",
+        "title": "FlagLens: Edit Flag Value",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "flaglens.generateTypes",
+        "title": "FlagLens: Generate TypeScript Types",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "flaglens.promote",
+        "title": "FlagLens: Promote Development → Production",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "flaglens.openControlCenter",
+        "title": "FlagLens: Open Control Center",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "flaglens.openDashboard",
+        "title": "FlagLens: Open Flagsmith Dashboard",
+        "icon": "$(link-external)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "flaglens.openControlCenter",
+          "when": "view == flaglens.flagsView",
+          "group": "navigation"
+        },
+        {
+          "command": "flaglens.generateTypes",
+          "when": "view == flaglens.flagsView",
+          "group": "navigation"
+        },
+        {
+          "command": "flaglens.refresh",
+          "when": "view == flaglens.flagsView",
+          "group": "navigation"
+        },
+        {
+          "command": "flaglens.openDashboard",
+          "when": "view == flaglens.flagsView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "flaglens.toggleFlag",
+          "when": "view == flaglens.flagsView && viewItem == flagEnvState",
+          "group": "inline"
+        },
+        {
+          "command": "flaglens.editValue",
+          "when": "view == flaglens.flagsView && viewItem == flagEnvState",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "package": "vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "@flaglens/core": "*"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.2"
+  }
+}
